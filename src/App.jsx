@@ -9,12 +9,28 @@ import { BiRepost } from 'react-icons/bi'
 import { BsSave } from 'react-icons/bs'
 import reels from './assets/reels.mp4'
 
+import { useRef } from 'react';
+
 export default function App() {
   const [count, setCount] = useState(227)
   const [bosilgan, setBosilgan] = useState(false)
   const [follow, setfollow] = useState(false)
-  const [repost,setRepost] =useState(false)
-  const [qiymat,setQiymat] = useState(44)
+  const [repost, setRepost] = useState(false)
+  const [qiymat, setQiymat] = useState(44)
+
+  // videouchun
+
+  const videoRef = useRef(null);
+  const handleVideoClick = () => {
+  const video = videoRef.current;
+  if (video.paused) {
+    video.play();
+    video.muted = false; // Bosilganda ovoz ochiladi
+  } else {
+    video.pause();
+  }
+};
+
   function Obuna() {
     if (!follow) {
       setfollow(true)
@@ -35,17 +51,17 @@ export default function App() {
     }
   }
   function Rep() {
-    if(!repost){
-      setQiymat(qiymat+1)
+    if (!repost) {
+      setQiymat(qiymat + 1)
       setRepost(true)
     }
-    else{
-        setQiymat(qiymat-1)
+    else {
+      setQiymat(qiymat - 1)
       setRepost(false)
     }
   }
   return (
-    <div className='flex justify-center items-center bg-blue-300 w-full h-170   '>
+    <div className='flex justify-center items-center  w-full h-170   '>
       <div className='bg-black w-98 text-white relative h-170 rounded-2xl overflow-hidden'>
         {/* headeri */}
         <header className='w-full h-10  flex gap-17 px-5 py-3 text-2xl'>
@@ -69,7 +85,7 @@ export default function App() {
           <div className=" absolute top-138 left-4"><h1>Bundanda yaxshilari hali oldinda ...</h1></div>
 
           <div className=' text-xl flex flex-col gap-5 z-50 absolute right-2 top-54 items-center w-10 h-90 '>
-            <button className='gap-y-2 flex flex-col'  onClick={Layk} className=' '><span className='text-2xl'>{bosilgan ? "🩷" : "🤍"}</span> <span className='text-xs font-bold'>{count}</span></button>
+            <button className='gap-y-2 flex flex-col' onClick={Layk} className=' '><span className='text-2xl'>{bosilgan ? "🩷" : "🤍"}</span> <span className='text-xs font-bold'>{count}</span></button>
             <button className='gap-y-2 flex flex-col'><span className='text-2xl'><FaRegComment /></span> <span className='text-xs font-bold'>17</span></button>
             <button className='gap-y-2 flex flex-col' onClick={Rep}><span className='text-3xl'><BiRepost /></span>  <span className='text-xs font-bold'>{qiymat}</span></button>
             <button className='rotate-330 flex flex-col'><span><VscSend /></span> </button>
@@ -80,12 +96,19 @@ export default function App() {
         </div>
 
         {/* rells video */}
-        <div className='absolute top-11 left-0.5  flex justify-center items-center  w-97 h-130 bg-amber-300'>
-          <video autoPlay className='w-full h-full object-cover ' >
+        <div className='absolute top-11 left-0.5 flex justify-center items-center w-97 h-130'>
+          <video
+            ref={videoRef}
+            autoPlay
+            loop
+          
+            playsInline
+            onClick={handleVideoClick}
+            className='w-full h-full object-cover cursor-pointer'
+          >
             <source src={reels} type='video/mp4' />
           </video>
         </div>
-
 
         {/* pasti */}
         <footer className=' absolute top-156 w-96 h-10 flex  text-2xl gap-10 items-center justify-center'>
